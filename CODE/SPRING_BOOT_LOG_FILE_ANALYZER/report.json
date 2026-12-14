@@ -1,0 +1,64 @@
+{
+  "errors_per_hour": {
+    "2026-11-28 09": 2,
+    "2026-11-28 10": 4,
+    "2026-11-28 11": 2,
+    "2026-11-28 12": 2,
+    "2026-11-28 13": 2
+  },
+  "total_errors": 12,
+  "top_exceptions": [
+    [
+      "NullPointerException",
+      3
+    ],
+    [
+      "ExpiredJwtException",
+      2
+    ],
+    [
+      "OrderNotFoundException",
+      1
+    ],
+    [
+      "DataAccessResourceFailureException",
+      1
+    ],
+    [
+      "IllegalArgumentException",
+      1
+    ]
+  ],
+  "slowest_endpoints": [
+    {
+      "endpoint": "POST /api/cart/items",
+      "calls": 5,
+      "avg_ms": 6115,
+      "max_ms": 30120
+    },
+    {
+      "endpoint": "POST /api/orders",
+      "calls": 5,
+      "avg_ms": 2058,
+      "max_ms": 5320
+    },
+    {
+      "endpoint": "POST /api/orders/checkout",
+      "calls": 4,
+      "avg_ms": 674,
+      "max_ms": 712
+    },
+    {
+      "endpoint": "GET /api/orders",
+      "calls": 5,
+      "avg_ms": 546,
+      "max_ms": 1890
+    },
+    {
+      "endpoint": "POST /api/users/login",
+      "calls": 2,
+      "avg_ms": 402,
+      "max_ms": 410
+    }
+  ]
+}

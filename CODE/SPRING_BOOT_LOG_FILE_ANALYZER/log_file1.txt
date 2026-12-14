@@ -1,0 +1,99 @@
+2026-11-28 08:59:58.401  INFO 4521 --- [           main] c.e.shop.ShopApplication                 : Starting ShopApplication v1.0.3 using Java 21.0.2 with PID 4521
+2026-11-28 08:59:58.405  INFO 4521 --- [           main] c.e.shop.ShopApplication                 : The following 1 profile is active: "prod"
+2026-11-28 09:00:00.912  INFO 4521 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-11-28 09:00:01.330  INFO 4521 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-28 09:00:02.118  INFO 4521 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path ''
+2026-11-28 09:00:02.140  INFO 4521 --- [           main] c.e.shop.ShopApplication                 : Started ShopApplication in 4.12 seconds (process running for 4.6)
+2026-11-28 09:02:14.551  INFO 4521 --- [nio-8080-exec-1] c.e.shop.web.ProductController           : GET /api/products completed in 120ms
+2026-11-28 09:02:15.003 DEBUG 4521 --- [nio-8080-exec-1] c.e.shop.repo.ProductRepository          : Fetched 48 products from cache
+2026-11-28 09:03:40.772  INFO 4521 --- [nio-8080-exec-2] c.e.shop.web.ProductController           : GET /api/products/1042 completed in 85ms
+2026-11-28 09:05:12.210  INFO 4521 --- [nio-8080-exec-3] c.e.shop.web.OrderController             : GET /api/orders completed in 245ms
+2026-11-28 09:07:55.618  INFO 4521 --- [nio-8080-exec-4] c.e.shop.web.CartController              : POST /api/cart/items completed in 190ms
+2026-11-28 09:11:03.044  WARN 4521 --- [nio-8080-exec-5] c.e.shop.web.OrderController             : Slow request: POST /api/orders completed in 2150ms
+2026-11-28 09:14:29.987 ERROR 4521 --- [nio-8080-exec-6] c.e.shop.service.PaymentService          : Payment failed for order 88213: java.lang.NullPointerException: Cannot invoke "Card.getNumber()" because "card" is null
+	at com.example.shop.service.PaymentService.charge(PaymentService.java:87)
+	at com.example.shop.web.OrderController.checkout(OrderController.java:54)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+2026-11-28 09:14:30.002  INFO 4521 --- [nio-8080-exec-6] c.e.shop.web.OrderController             : POST /api/orders/checkout completed in 640ms
+2026-11-28 09:21:48.310  INFO 4521 --- [nio-8080-exec-7] c.e.shop.web.ProductController           : GET /api/products completed in 98ms
+2026-11-28 09:26:17.459  INFO 4521 --- [nio-8080-exec-8] c.e.shop.web.UserController              : GET /api/users/me completed in 60ms
+2026-11-28 09:33:02.874  INFO 4521 --- [nio-8080-exec-9] c.e.shop.web.ProductController           : GET /api/products/2210 completed in 102ms
+2026-11-28 09:41:56.120  INFO 4521 --- [io-8080-exec-10] c.e.shop.web.OrderController             : GET /api/orders completed in 310ms
+
+2026-11-28 09:48:11.703 ERROR 4521 --- [nio-8080-exec-1] c.e.shop.web.GlobalExceptionHandler      : Request failed: GET /api/orders/99999 - com.example.shop.exception.OrderNotFoundException: Order 99999 not found
+2026-11-28 09:48:11.705  INFO 4521 --- [nio-8080-exec-1] c.e.shop.web.OrderController             : GET /api/orders/99999 completed in 22ms
+2026-11-28 09:55:39.264  INFO 4521 --- [nio-8080-exec-2] c.e.shop.web.CartController              : GET /api/cart completed in 75ms
+2026-11-28 10:01:07.892  INFO 4521 --- [nio-8080-exec-3] c.e.shop.web.ProductController           : GET /api/products completed in 134ms
+2026-11-28 10:04:44.015  INFO 4521 --- [nio-8080-exec-4] c.e.shop.web.OrderController             : POST /api/orders completed in 870ms
+2026-11-28 10:06:12.551 ERROR 4521 --- [nio-8080-exec-5] o.h.engine.jdbc.spi.SqlExceptionHelper   : Connection is not available, request timed out after 30000ms.
+2026-11-28 10:06:12.560 ERROR 4521 --- [nio-8080-exec-5] c.e.shop.service.InventoryService        : Could not update stock: org.springframework.dao.DataAccessResourceFailureException: Unable to acquire JDBC Connection
+	at org.springframework.orm.jpa.vendor.HibernateJpaDialect.convertHibernateAccessException(HibernateJpaDialect.java:275)
+	at com.example.shop.service.InventoryService.reserve(InventoryService.java:41)
+Caused by: java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 30000ms.
+	at com.zaxxer.hikari.pool.HikariPool.createTimeoutException(HikariPool.java:696)
+	... 48 common frames omitted
+2026-11-28 10:06:12.571  INFO 4521 --- [nio-8080-exec-5] c.e.shop.web.CartController              : POST /api/cart/items completed in 30120ms
+2026-11-28 10:06:40.330  WARN 4521 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1m2s).
+2026-11-28 10:09:58.447  INFO 4521 --- [nio-8080-exec-6] c.e.shop.web.ProductController           : GET /api/products/1042 completed in 91ms
+2026-11-28 10:15:26.902  INFO 4521 --- [nio-8080-exec-7] c.e.shop.web.UserController              : POST /api/users/login completed in 410ms
+2026-11-28 10:15:31.118 ERROR 4521 --- [nio-8080-exec-8] c.e.shop.security.JwtFilter              : Invalid token for request GET /api/orders: io.jsonwebtoken.ExpiredJwtException: JWT expired at 2026-11-28T04:45:00Z
+2026-11-28 10:15:31.120  INFO 4521 --- [nio-8080-exec-8] c.e.shop.web.OrderController             : GET /api/orders completed in 8ms
+2026-11-28 10:22:47.663  INFO 4521 --- [nio-8080-exec-9] c.e.shop.web.ProductController           : GET /api/products completed in 112ms
+2026-11-28 10:30:05.381 DEBUG 4521 --- [   scheduling-1] c.e.shop.jobs.PriceSyncJob               : Price sync started
+2026-11-28 10:30:09.904  INFO 4521 --- [   scheduling-1] c.e.shop.jobs.PriceSyncJob               : Price sync finished, 312 prices updated
+2026-11-28 10:34:18.226  INFO 4521 --- [io-8080-exec-10] c.e.shop.web.OrderController             : GET /api/orders/1187 completed in 140ms
+2026-11-28 10:41:52.078 ERROR 4521 --- [nio-8080-exec-1] c.e.shop.service.PaymentService          : Payment failed for order 88240: java.lang.NullPointerException: Cannot invoke "Card.getNumber()" because "card" is null
+	at com.example.shop.service.PaymentService.charge(PaymentService.java:87)
+	at com.example.shop.web.OrderController.checkout(OrderController.java:54)
+2026-11-28 10:41:52.090  INFO 4521 --- [nio-8080-exec-1] c.e.shop.web.OrderController             : POST /api/orders/checkout completed in 712ms
+2026-11-28 10:49:33.540  INFO 4521 --- [nio-8080-exec-2] c.e.shop.web.CartController              : GET /api/cart completed in 69ms
+2026-11-28 10:58:01.915  INFO 4521 --- [nio-8080-exec-3] c.e.shop.web.ProductController           : GET /api/products/3051 completed in 97ms
+2026-11-28 11:03:27.448  INFO 4521 --- [nio-8080-exec-4] c.e.shop.web.ProductController           : GET /api/products completed in 105ms
+2026-11-28 11:08:14.772  INFO 4521 --- [nio-8080-exec-5] c.e.shop.web.OrderController             : POST /api/orders completed in 930ms
+2026-11-28 11:12:50.003  WARN 4521 --- [nio-8080-exec-6] c.e.shop.service.CouponService           : Coupon DIWALI50 expired, ignoring
+2026-11-28 11:12:50.210  INFO 4521 --- [nio-8080-exec-6] c.e.shop.web.CartController              : POST /api/cart/coupon completed in 55ms
+2026-11-28 11:19:36.687 ERROR 4521 --- [nio-8080-exec-7] c.e.shop.web.GlobalExceptionHandler      : Request failed: POST /api/cart/items - java.lang.IllegalArgumentException: Quantity must be between 1 and 10, got 25
+2026-11-28 11:19:36.690  INFO 4521 --- [nio-8080-exec-7] c.e.shop.web.CartController              : POST /api/cart/items completed in 14ms
+this line got cut off while the server was restarting 2026-11-28 11:2
+2026-11-28 11:25:44.120  INFO 4521 --- [nio-8080-exec-8] c.e.shop.web.UserController              : GET /api/users/me completed in 58ms
+2026-11-28 11:31:09.551  INFO 4521 --- [nio-8080-exec-9] c.e.shop.web.ProductController           : GET /api/products/1042 completed in 88ms
+2026-11-28 11:37:22.906  INFO 4521 --- [io-8080-exec-10] c.e.shop.web.OrderController             : GET /api/orders completed in 275ms
+2026-11-28 11:44:58.333 ERROR 4521 --- [nio-8080-exec-1] c.e.shop.client.ShippingClient           : Shipping quote failed: org.springframework.web.client.ResourceAccessException: I/O error on POST request for "https://api.shipfast.example/quote": Read timed out
+	at org.springframework.web.client.RestTemplate.doExecute(RestTemplate.java:915)
+Caused by: java.net.SocketTimeoutException: Read timed out
+	at java.base/sun.nio.ch.NioSocketImpl.timedRead(NioSocketImpl.java:288)
+	... 61 common frames omitted
+2026-11-28 11:44:58.340  INFO 4521 --- [nio-8080-exec-1] c.e.shop.web.OrderController             : POST /api/orders completed in 5320ms
+2026-11-28 11:52:16.718  INFO 4521 --- [nio-8080-exec-2] c.e.shop.web.ProductController           : GET /api/products completed in 101ms
+2026-11-28 11:59:40.064  INFO 4521 --- [nio-8080-exec-3] c.e.shop.web.CartController              : GET /api/cart completed in 72ms
+2026-11-28 12:04:11.892  INFO 4521 --- [nio-8080-exec-4] c.e.shop.web.ProductController           : GET /api/products/2210 completed in 93ms
+2026-11-28 12:09:35.225  INFO 4521 --- [nio-8080-exec-5] c.e.shop.web.OrderController             : POST /api/orders/checkout completed in 655ms
+2026-11-28 12:15:02.448  INFO 4521 --- [nio-8080-exec-6] c.e.shop.web.UserController              : POST /api/users/login completed in 395ms
+2026-11-28 12:15:09.007 ERROR 4521 --- [nio-8080-exec-7] c.e.shop.security.JwtFilter              : Invalid token for request GET /api/cart: io.jsonwebtoken.ExpiredJwtException: JWT expired at 2026-11-28T06:40:00Z
+2026-11-28 12:15:09.010  INFO 4521 --- [nio-8080-exec-7] c.e.shop.web.CartController              : GET /api/cart completed in 6ms
+2026-11-28 12:22:48.661  INFO 4521 --- [nio-8080-exec-8] c.e.shop.web.ProductController           : GET /api/products completed in 140ms
+2026-11-28 12:30:00.004 DEBUG 4521 --- [   scheduling-1] c.e.shop.jobs.PriceSyncJob               : Price sync started
+2026-11-28 12:30:03.877  INFO 4521 --- [   scheduling-1] c.e.shop.jobs.PriceSyncJob               : Price sync finished, 0 prices updated
+2026-11-28 12:36:19.390  INFO 4521 --- [nio-8080-exec-9] c.e.shop.web.OrderController             : GET /api/orders/1203 completed in 150ms
+2026-11-28 12:43:57.112  INFO 4521 --- [io-8080-exec-10] c.e.shop.web.ProductController           : GET /api/products/1042 completed in 83ms
+2026-11-28 12:51:30.759 ERROR 4521 --- [nio-8080-exec-1] c.e.shop.service.PaymentService          : Payment failed for order 88301: java.lang.NullPointerException: Cannot invoke "Card.getNumber()" because "card" is null
+	at com.example.shop.service.PaymentService.charge(PaymentService.java:87)
+	at com.example.shop.web.OrderController.checkout(OrderController.java:54)
+2026-11-28 12:51:30.770  INFO 4521 --- [nio-8080-exec-1] c.e.shop.web.OrderController             : POST /api/orders/checkout completed in 690ms
+2026-11-28 12:58:44.205  INFO 4521 --- [nio-8080-exec-2] c.e.shop.web.CartController              : POST /api/cart/items completed in 205ms
+
+2026-11-28 13:05:12.630  INFO 4521 --- [nio-8080-exec-3] c.e.shop.web.ProductController           : GET /api/products completed in 115ms
+2026-11-28 13:11:26.981  INFO 4521 --- [nio-8080-exec-4] c.e.shop.web.OrderController             : POST /api/orders completed in 1020ms
+2026-11-28 13:17:03.447 ERROR 4521 --- [nio-8080-exec-5] c.e.shop.web.GlobalExceptionHandler      : Request failed: GET /api/products/abc - org.springframework.web.method.annotation.MethodArgumentTypeMismatchException: Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'
+2026-11-28 13:17:03.450  INFO 4521 --- [nio-8080-exec-5] c.e.shop.web.ProductController           : GET /api/products/abc completed in 11ms
+2026-11-28 13:24:39.118  INFO 4521 --- [nio-8080-exec-6] c.e.shop.web.UserController              : GET /api/users/me completed in 64ms
+2026-11-28 13:32:55.872  INFO 4521 --- [nio-8080-exec-7] c.e.shop.web.ProductController           : GET /api/products/3051 completed in 99ms
+2026-11-28 13:40:14.509  WARN 4521 --- [nio-8080-exec-8] c.e.shop.web.OrderController             : Slow request: GET /api/orders completed in 1890ms
+2026-11-28 13:46:31.266  INFO 4521 --- [nio-8080-exec-9] c.e.shop.web.CartController              : GET /api/cart completed in 70ms
+2026-11-28 13:53:48.940 ERROR 4521 --- [io-8080-exec-10] c.e.shop.service.InventoryService        : Stock check failed for product 1042: java.lang.IllegalStateException: Stock cannot be negative: -3
+	at com.example.shop.service.InventoryService.reserve(InventoryService.java:58)
+2026-11-28 13:53:48.951  INFO 4521 --- [io-8080-exec-10] c.e.shop.web.CartController              : POST /api/cart/items completed in 48ms
+2026-11-28 13:59:59.990  INFO 4521 --- [nio-8080-exec-1] c.e.shop.web.ProductController           : GET /api/products completed in 109ms
+2026-11-28 14:02:31.005  INFO 4521 --- [ionShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-28 14:02:31.512  INFO 4521 --- [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2026-11-28 14:02:31.540  INFO 4521 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
