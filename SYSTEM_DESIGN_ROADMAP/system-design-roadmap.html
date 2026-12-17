@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System Design Mastery: HLD + LLD in 6 Months</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f5f9;--surf:#fff;--ink:#10243a;--mute:#5b6b7d;--line:#d3dde8;--grid:#e3eaf2;--lld:#1d5fd6;--lldbg:#e6efff;--hld:#b4540a;--hldbg:#fff0e0;--done:#1a8a5a;--r:10px;box-sizing:border-box}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1726;--surf:#12233a;--ink:#e6eef8;--mute:#93a5bb;--line:#26405e;--grid:#14283f;--lld:#6aa5ff;--lldbg:#18325a;--hld:#ffa45c;--hldbg:#3a2412;--done:#4cc994}}
+:root[data-theme=dark]{--bg:#0c1726;--surf:#12233a;--ink:#e6eef8;--mute:#93a5bb;--line:#26405e;--grid:#14283f;--lld:#6aa5ff;--lldbg:#18325a;--hld:#ffa45c;--hldbg:#3a2412;--done:#4cc994}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/32px 32px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","IBM Plex Sans",sans-serif;margin:0;line-height:1.15}
+.top{max-width:1080px;margin:0 auto;padding:36px 20px 0}
+.top h1{font-size:clamp(28px,5vw,44px);font-weight:800;letter-spacing:-.02em}
+.top p{color:var(--mute);max-width:62ch;margin:8px 0 18px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.prog{flex:1;min-width:220px;background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px}
+.prog b{font:800 22px "Bricolage Grotesque",sans-serif}.prog span{color:var(--mute);font-size:13px;margin-left:6px}
+.bar{height:6px;background:var(--grid);border-radius:4px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--done);transition:width .3s}
+button{font:inherit;font-size:14px;color:var(--ink);background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:7px 14px;cursor:pointer}
+button:hover{border-color:var(--ink)}button:focus-visible,input:focus-visible+span{outline:2px solid var(--lld);outline-offset:2px}
+.tabs{display:flex;gap:4px;margin-top:22px;border-bottom:2px solid var(--line);overflow-x:auto}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;font:700 16px "Bricolage Grotesque",sans-serif;padding:10px 18px;margin-bottom:-2px;white-space:nowrap}
+.tabs button[aria-selected=true]{border-color:var(--ink)}
+main{max-width:1080px;margin:0 auto;padding:24px 20px 70px}
+.pane{display:none}.pane.on{display:block}
+.filt{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mo{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);margin-bottom:18px;overflow:hidden}
+.mh{padding:16px 20px;border-bottom:1px solid var(--line)}
+.mh h2{font-size:24px}.mh small{color:var(--mute);font:500 13px "IBM Plex Sans",sans-serif;display:block;margin-bottom:2px}
+.mh p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.tr{display:grid;grid-template-columns:1fr 1fr}
+.tr.one{grid-template-columns:1fr}
+.col{padding:14px 20px 16px}
+.col+.col{border-left:1px solid var(--line)}
+.col h3{font-size:15px;display:inline-block;padding:2px 10px;border-radius:20px;margin-bottom:8px}
+.lld h3{background:var(--lldbg);color:var(--lld)}.hld h3{background:var(--hldbg);color:var(--hld)}
+.hide-lld .lld,.hide-hld .hld{display:none}.hide-lld .col,.hide-hld .col{border-left:0}
+.hide-lld .tr,.hide-hld .tr{grid-template-columns:1fr}
+ul{list-style:none;margin:0;padding:0}
+li label{display:flex;gap:10px;padding:5px 4px;border-radius:6px;cursor:pointer;font-size:15px}
+li label:hover{background:var(--grid)}
+li input{position:absolute;opacity:0}
+li span{flex:none;width:19px;height:19px;margin-top:2px;border:2px solid var(--line);border-radius:5px;display:grid;place-items:center;color:transparent;font-size:12px;line-height:1}
+li input:checked+span{background:var(--done);border-color:var(--done);color:#fff}
+li input:checked~div{color:var(--mute);text-decoration:line-through}
+.pr{padding:12px 20px;background:var(--grid);font-size:14px}.pr b{font-family:"Bricolage Grotesque",sans-serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.card h3{font-size:18px;margin-bottom:10px}
+.card.lld{border-top:4px solid var(--lld)}.card.hld{border-top:4px solid var(--hld)}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:14px}
+dt{font-weight:500}dd{margin:0;color:var(--mute)}
+.card ul.b{list-style:disc;padding-left:18px;font-size:14px}.card ul.b li{margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips i{font-style:normal;font-size:13px;border:1px solid var(--line);border-radius:20px;padding:2px 10px;background:var(--bg)}
+.note{border:2px dashed var(--lld);border-radius:var(--r);padding:12px 18px;margin-top:20px;font-size:15px}
+.pj h3{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.lv{font:500 12px "IBM Plex Sans",sans-serif;border:1px solid var(--line);border-radius:20px;padding:1px 10px;white-space:nowrap;color:var(--mute)}
+.pj p{margin:0 0 8px;font-size:14px;color:var(--mute)}
+.pj .chips{margin:10px 0 6px}
+.pj li input:checked~div{text-decoration:none;color:var(--done)}
+@media(max-width:760px){.tr{grid-template-columns:1fr}.col+.col{border-left:0;border-top:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.tabs,.filt,.top .row{display:none}.pane{display:block!important}.mo,.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>System Design Mastery: HLD + LLD</h1>
+  <p>A six-month plan, about 2 hours a day: LLD in the first half of each session, HLD in the second. Tick topics as you finish; progress saves in this browser.</p>
+  <div class="row"><div class="prog"><b id="pct">0%</b><span id="cnt"></span><div class="bar"><i id="fill"></i></div></div><button id="theme" type="button">Toggle theme</button><button id="reset" type="button">Reset progress</button></div>
+  <div class="tabs" role="tablist"></div>
+</header>
+<main>
+<section class="pane" id="roadmap"><div class="filt"></div><div id="months"></div>
+<div class="note"><b>Assumptions:</b> Java (or any one language), 2 hours a day, a beginner-to-advanced path aimed at interviews. Tell me your language, daily hours and target companies and I can adjust the plan.</div></section>
+<section class="pane" id="projects"><div class="filt pf"></div>
+<div class="note" style="margin:0 0 18px"><b>How to run each project:</b> write a one-page design doc first, build the core, add tests, then write a README covering trade-offs and what you'd change at 10x scale. Push it to GitHub; interviewers love a link.</div>
+<div class="grid" id="jg"></div></section>
+<section class="pane" id="cheat"><div class="grid" id="cg"></div></section>
+<section class="pane" id="prep"><div class="grid" id="pg"></div></section>
+</main>
+<script>
+const M=[
+["Month 1","Foundations","Learn the vocabulary of both worlds: objects and boxes-and-arrows.",
+["OOP: encapsulation, abstraction, inheritance, polymorphism","Interfaces vs abstract classes, generics, composition vs inheritance","UML: class, sequence, state, use case diagrams","SOLID, DRY, KISS, YAGNI, Law of Demeter, DI / IoC","Code smells, refactoring, clean code, exception design"],
+["How the web works: DNS, TCP/UDP, HTTP/HTTPS, TLS, REST, WebSockets","OS basics: processes vs threads, memory, I/O, latency numbers","Client-server, proxies, load balancers (L4/L7), CDN","Back-of-envelope estimation: QPS, storage, bandwidth","Scalability basics: vertical vs horizontal, stateless services"],
+"Model Library, ATM and Hotel in UML. Estimate Twitter's storage needs."],
+["Month 2","Patterns and data","GoF patterns on one side, databases and caching on the other.",
+["Creational: Singleton, Factory, Abstract Factory, Builder, Prototype, Object Pool","Structural: Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy","Behavioral: Strategy, Observer, Command, State, Template, Chain, Iterator, Mediator, Memento, Visitor","Anti-patterns, MVC/MVP/MVVM, Null Object, Repository, Specification"],
+["SQL vs NoSQL (key-value, document, column, graph), ACID, BASE","Indexing (B-tree, LSM), normalization, transactions, isolation levels","Replication, sharding, partitioning, consistent hashing","Caching: cache-aside, write-through/back, eviction, Redis, CDN caching","CAP, PACELC, consistency models, eventual consistency"],
+"Implement every pattern from memory. Design a schema and sharding plan for an e-commerce site."],
+["Month 3","Frameworks and first designs","Learn the repeatable method, then solve classics.",
+["LLD framework: requirements, entities, APIs, class diagram, code, extensions","Parking Lot, Tic-Tac-Toe, Snake and Ladder, Vending Machine, ATM","Library, Elevator, Hotel Booking, BookMyShow, Splitwise, Chess","Logger, Notification System, Text Editor with undo/redo"],
+["API design: REST, gRPC, GraphQL, pagination, versioning, idempotency","Auth: sessions, JWT, OAuth2, API keys; rate limiting algorithms","Message queues and streams: Kafka, RabbitMQ, pub-sub, delivery semantics","Monolith vs microservices, API gateway, service discovery","HLD framework; design URL shortener, pastebin, rate limiter, key-value store"],
+"2 LLD and 1 HLD problem per week. Redo each a few days later without notes."],
+["Month 4","Concurrency and distributed systems","Where correctness gets hard.",
+["Threads, locks, semaphores, atomics, volatile, memory visibility","Deadlock, livelock, starvation; concurrent collections, executors","Producer-Consumer, Readers-Writers, Dining Philosophers","LRU/LFU cache, rate limiter, task scheduler, thread pool, pub-sub, order matching, double-booking prevention"],
+["Consensus: Paxos, Raft, leader election, quorum, gossip, vector clocks","Distributed transactions: 2PC, saga, outbox pattern, exactly-once myths","Storage: object stores, blob/file systems, bloom filters, LSM trees","Search: inverted index, Elasticsearch; unique ID generation (Snowflake)","Design news feed, chat, notification service, web crawler, typeahead"],
+"Build a thread-safe LRU. Design WhatsApp end to end."],
+["Month 5","Architecture and reliability","Think like the owner of a production system.",
+["DDD: entities, value objects, aggregates, repositories","Clean and Hexagonal architecture, layered design, CQRS (concept)","Testing: unit, mocks, TDD, designing for testability","DSA inside LLD: heap, trie, graph, deque, topological sort","State machines, DTOs, REST for your classes, retries and circuit breakers in code"],
+["Availability, SLA/SLO/SLI, redundancy, failover, disaster recovery","Resilience: retries with backoff, circuit breaker, bulkhead, load shedding","Observability: logs, metrics, tracing, alerting; security basics","CQRS, event sourcing, CDC, stream vs batch, lambda/kappa","Containers, Kubernetes, multi-region, cost and capacity planning","Design YouTube, Uber, Google Drive, Ticketmaster, payment system, Google Docs"],
+"Add observability and failure handling to two earlier designs."],
+["Month 6","Mastery and interview readiness","Speed, clarity and trade-offs under pressure.",
+["Hard LLD: payment gateway, spreadsheet, file system, workflow engine, feature flags","Timed 45-minute mocks; narrate trade-offs aloud","Redo your 10 weakest problems from scratch","Build a one-page pattern and principle cheat sheet"],
+["Study real architectures: Netflix, Uber, Discord, Stripe engineering blogs","Mock HLD interviews: 5 minutes requirements, 10 high-level, 20 deep dive, 10 wrap-up","Practice capacity estimates and bottleneck analysis for every design","Review the cheatsheet and common-mistakes list weekly"],
+"Two mocks a week, one LLD and one HLD. Get feedback from a peer."]];
+const C=[
+["Latency numbers (approx.)","hld",[["L1 cache","~1 ns"],["RAM read","~100 ns"],["SSD random read","~100 µs"],["Same-datacenter round trip","~0.5 ms"],["HDD seek","~10 ms"],["Cross-continent round trip","~150 ms"]]],
+["Scale shortcuts","hld",[["1 day","~86,400 s (~10^5)"],["1M req/day","~12 QPS"],["Peak traffic","2 to 5 x average"],["Read:write for social apps","~100:1"],["1 char (ASCII)","1 byte"],["1 KB / 1 MB / 1 GB","10^3 / 10^6 / 10^9 bytes"]]],
+["CAP and database picker","hld",[["Strong consistency, joins","Relational (Postgres, MySQL)"],["Huge scale, simple key access","Key-value (DynamoDB, Redis)"],["Flexible documents","MongoDB"],["Write-heavy time series","Cassandra, TSDB"],["Relationships","Graph DB"],["Full-text search","Elasticsearch"],["Files and media","Object store (S3)"]]],
+["Scaling toolbox","hld",[["Slow reads","Cache, replicas, CDN"],["Slow writes","Queue, batching, sharding"],["Single point of failure","Redundancy, failover"],["Spiky load","Autoscale, queue buffering"],["Hot key","Replicate, key salting"],["Duplicates","Idempotency keys"]]],
+["SOLID in one line each","lld",[["S","One reason to change"],["O","Extend without modifying"],["L","Subtypes must be substitutable"],["I","Small, focused interfaces"],["D","Depend on abstractions"]]],
+["Pattern picker","lld",[["Many algorithms, swap at runtime","Strategy"],["Notify many on change","Observer"],["Behavior depends on state","State"],["Add features dynamically","Decorator"],["Incompatible interface","Adapter"],["Complex construction","Builder"],["Create without naming class","Factory"],["Undo / queue actions","Command"],["Simplify a subsystem","Facade"],["Pass through handlers","Chain of Responsibility"]]],
+["Concurrency checklist","lld",[["Shared mutable state?","Lock, atomic or make immutable"],["Read-heavy?","ReadWriteLock"],["Limit concurrency","Semaphore"],["Handoff between threads","BlockingQueue"],["Lock ordering","Prevents deadlock"],["Check-then-act","Make it atomic"]]]];
+const P=[
+["LLD interview flow (45 min)","lld",["5 min: clarify requirements and scope","5 min: entities, relationships, key APIs","10 min: class diagram and patterns, justified","20 min: code the core flow, then edge cases","5 min: extensibility and concurrency"]],
+["HLD interview flow (45 min)","hld",["5 min: functional and non-functional requirements","5 min: estimates (QPS, storage, bandwidth)","10 min: API and high-level diagram","20 min: deep dive on bottlenecks: data model, scaling, caching, consistency","5 min: failures, monitoring, trade-offs"]],
+["Common LLD problems","lld",["Parking Lot","Elevator","Splitwise","BookMyShow","LRU Cache","Rate Limiter","Chess","Vending Machine","Logger","Pub-Sub","Task Scheduler","Payment Gateway"],1],
+["Common HLD problems","hld",["URL Shortener","Twitter Feed","WhatsApp","Uber","YouTube","Dropbox","Web Crawler","Typeahead","Ticketmaster","Notification System","Payment System","Distributed Cache"],1],
+["Trade-off phrases to use","hld",["It depends on requirement X, so I'd choose Y","This gives us consistency at the cost of latency","Let's start simple, then scale the bottleneck","If this node fails, here's what happens","I'd measure before optimizing"]],
+["Common mistakes","lld",["Jumping into code without clarifying","Forcing patterns where none are needed","Ignoring concurrency and edge cases","Designing for scale nobody asked for","Not discussing failures and trade-offs","Silent thinking: narrate your reasoning"]],
+["Behavioral prep","hld",["Prepare 5 STAR stories: conflict, failure, leadership, ambiguity, impact","Be ready to defend a design decision you made","Ask the interviewer smart questions about their system"]],
+["6-month mock plan","lld",["Months 1 to 3: self-review, no mocks","Month 4: one mock every two weeks","Month 5: weekly mock","Month 6: two mocks a week, alternating LLD and HLD"]]];
+const $=s=>document.querySelector(s),K="sd-roadmap-v1";
+let st={};try{st=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+let tot=0,h="";
+M.forEach((m,i)=>{h+=`<article class="mo"><div class="mh"><small>${m[0]}</small><h2>${m[1]}</h2><p>${m[2]}</p></div><div class="tr">`;
+[["lld","LLD",m[3]],["hld","HLD",m[4]]].forEach(([c,l,a])=>{h+=`<div class="col ${c}"><h3>${l}</h3><ul>`;
+a.forEach((t,j)=>{tot++;const id=i+c+j;h+=`<li><label><input type="checkbox" data-id="${id}"${st[id]?" checked":""}><span aria-hidden="true">✓</span><div>${t}</div></label></li>`});h+=`</ul></div>`});
+h+=`</div><div class="pr"><b>Practice:</b> ${m[5]}</div></article>`});
+$("#months").innerHTML=h;
+$("#cg").innerHTML=C.map(c=>`<div class="card ${c[1]}"><h3>${c[0]}</h3><dl>${c[2].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("")}</dl></div>`).join("");
+$("#pg").innerHTML=P.map(c=>`<div class="card ${c[1]}"><h3>${c[0]}</h3>${c[3]?`<div class="chips">${c[2].map(x=>`<i>${x}</i>`).join("")}</div>`:`<ul class="b">${c[2].map(x=>`<li>${x}</li>`).join("")}</ul>`}</div>`).join("");
+const PJ=[
+["lld","Parking Lot","Beginner, M3","Multi-level lot with vehicle types, tickets and pricing.",["Entry/exit flow with ticket and payment","Pluggable pricing (hourly, flat, weekend)","Slot allocation strategy (nearest, cheapest)","Unit tests for full-lot and lost-ticket cases"],["Strategy","Factory","SOLID"]],
+["lld","Splitwise","Beginner, M3","Shared expenses with groups and debt simplification.",["Equal, exact and percent splits","Per-user and per-group balances","Simplify debts with a min-transactions algorithm","Notify users on new expenses"],["Strategy","Observer","Graphs"]],
+["lld","Elevator System","Intermediate, M3","Multiple elevators with request scheduling.",["Elevator state machine (idle, moving, doors)","Pluggable dispatch algorithms (nearest, SCAN)","Handle internal and external requests","Simulate with a tick-based clock"],["State","Strategy","Command"]],
+["lld","Thread-safe Cache and Rate Limiter Library","Intermediate, M4","A reusable library other code can import.",["LRU and LFU with TTL, configurable eviction","Token bucket and sliding window limiters","Stress test with many threads","Benchmark lock vs lock-free variants"],["Concurrency","HashMap + DLL","Builder"]],
+["lld","In-memory Pub-Sub Broker","Intermediate, M4","Topics, producers and consumers inside one process.",["Topics, subscriptions, consumer groups","Per-consumer offsets and replay","Retry and dead-letter queue","Back-pressure when consumers are slow"],["Observer","BlockingQueue","Executors"]],
+["lld","Ride Sharing Core","Advanced, M5","Driver matching, trips and pricing.",["Trip lifecycle as a state machine","Matching strategies (nearest, rating-weighted)","Surge pricing strategy","Hexagonal layout with fake adapters and tests"],["State","Strategy","Hexagonal"]],
+["lld","Workflow and Job Scheduler","Advanced, M6","Run dependent jobs with retries and cron triggers.",["Define jobs as a DAG, run in topological order","Retries with backoff, timeouts, cancellation","Cron-style and delayed triggers","Persist state so jobs survive restarts"],["DAG","Command","Concurrency"]],
+["lld","Capstone: Order and Payment Service","Advanced, M6","E-commerce checkout built with clean architecture.",["Domain model: cart, order, payment, inventory","Payment provider adapters with idempotency","Order state machine with events","Full unit and integration test suite"],["DDD","Adapters","TDD"]],
+["hld","URL Shortener","Beginner, M3","A deployable service with real traffic numbers.",["REST API with Base62 or Snowflake-style IDs","Postgres plus Redis cache-aside","Load test with k6 or Locust and record QPS","Expiry, analytics counters, custom aliases"],["Caching","ID generation","Estimation"]],
+["hld","Distributed Rate Limiter","Intermediate, M3","Gateway middleware shared across many app instances.",["Token bucket in Redis using Lua scripts","Per-user, per-IP and per-endpoint rules","Return proper 429 and Retry-After headers","Test behavior when Redis is down"],["Redis","Atomicity","Resilience"]],
+["hld","Real-time Chat","Intermediate, M4","One-to-one and group chat with presence.",["WebSocket gateway with sticky routing","Message storage with ordered delivery","Kafka or Redis streams for fan-out","Offline delivery, read receipts, presence"],["WebSockets","Pub-Sub","Sharding"]],
+["hld","News Feed","Intermediate, M4","Twitter-style timeline with follow graph.",["Fan-out on write for normal users","Fan-out on read for celebrity accounts","Timeline cache with pagination","Shard posts by user ID and document why"],["Fan-out","Caching","Sharding"]],
+["hld","Distributed Key-Value Store","Advanced, M5","A small Dynamo-style database.",["Consistent hashing with virtual nodes","Replication with tunable quorum (N, R, W)","Gossip for membership, hinted handoff","Kill nodes and show what survives"],["Quorum","Gossip","CAP"]],
+["hld","Notification Service","Intermediate, M5","Email, SMS and push delivery at scale.",["Queue per channel with priority lanes","Idempotency keys and dedup","Retries with backoff, dead-letter queue","Templates, user preferences, rate caps"],["Queues","Idempotency","Retries"]],
+["hld","File Storage and Streaming","Advanced, M5","Dropbox or YouTube-lite.",["Chunked, resumable uploads to object storage","Metadata DB separate from blobs","Transcoding workers fed by a queue","CDN for delivery, signed URLs for access"],["Object store","CDN","Workers"]],
+["hld","Web Crawler and Search","Advanced, M5","Crawl pages and make them searchable.",["URL frontier with politeness per domain","Bloom filter for seen URLs","Inverted index with TF-IDF ranking","Typeahead over the indexed terms"],["Bloom filter","Inverted index","Trie"]],
+["hld","Capstone: Flash-sale Ticketing","Advanced, M6","Handle a burst of buyers without overselling.",["Virtual waiting room with a queue","Seat holds with expiry, no double-booking","Saga for payment and ticket issue","Dashboards, alerts, load test report, DR notes"],["Locking","Saga","Observability"]]];
+tot+=0;
+$("#jg").innerHTML=PJ.map((p,i)=>{tot++;const id="p"+i;return `<div class="card pj ${p[0]}"><h3>${p[1]}<span class="lv">${p[0].toUpperCase()}, ${p[2]}</span></h3><p>${p[3]}</p><ul class="b">${p[4].map(x=>`<li>${x}</li>`).join("")}</ul><div class="chips">${p[5].map(x=>`<i>${x}</i>`).join("")}</div><ul><li><label><input type="checkbox" data-id="${id}"${st[id]?" checked":""}><span aria-hidden="true">✓</span><div>Mark as built</div></label></li></ul></div>`}).join("");
+$(".pf").innerHTML=[["all","All projects"],["lld","LLD only"],["hld","HLD only"]].map((f,i)=>`<button type="button" data-f="${f[0]}" aria-pressed="${i==0}">${f[1]}</button>`).join("");
+$(".pf").onclick=e=>{const f=e.target.dataset.f;if(!f)return;$("#jg").className="grid"+(f=="all"?"":" hide-"+(f=="lld"?"hld":"lld"));document.querySelectorAll(".pf button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f==f))};
+const T=[["roadmap","Roadmap"],["projects","Projects"],["cheat","Cheatsheet"],["prep","Interview prep"]];
+$(".tabs").innerHTML=T.map(t=>`<button role="tab" type="button" data-t="${t[0]}">${t[1]}</button>`).join("");
+function show(id){if(!T.some(t=>t[0]==id))id="roadmap";document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id==id));
+document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t==id))}
+$(".tabs").onclick=e=>{const t=e.target.dataset.t;if(t){location.hash=t}};
+addEventListener("hashchange",()=>show(location.hash.slice(1)));show(location.hash.slice(1));
+$(".filt").innerHTML=[["all","All tracks"],["lld","LLD only"],["hld","HLD only"]].map((f,i)=>`<button type="button" data-f="${f[0]}" aria-pressed="${i==0}">${f[1]}</button>`).join("");
+$(".filt").onclick=e=>{const f=e.target.dataset.f;if(!f)return;const m=$("#months");m.className=f=="all"?"":"hide-"+(f=="lld"?"hld":"lld");
+document.querySelectorAll(".filt:not(.pf) button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f==f))};
+function upd(){const n=Object.values(st).filter(Boolean).length,p=Math.round(n/tot*100);$("#pct").textContent=p+"%";$("#cnt").textContent=n+" of "+tot+" topics";$("#fill").style.width=p+"%"}
+document.addEventListener("change",e=>{const id=e.target.dataset.id;if(!id)return;st[id]=e.target.checked;try{localStorage.setItem(K,JSON.stringify(st))}catch(x){}upd()});
+$("#reset").onclick=()=>{if(!confirm("Clear all progress?"))return;st={};try{localStorage.removeItem(K)}catch(x){}document.querySelectorAll("input[type=checkbox]").forEach(c=>c.checked=false);upd()};
+$("#theme").onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark"};
+upd();
+</script>
+</body>
+</html>
