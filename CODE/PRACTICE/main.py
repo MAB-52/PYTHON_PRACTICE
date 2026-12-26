@@ -80,3 +80,10 @@
 names = ["Asha", "Ravi", "Meera"]
 scores = [85, 90, 78]
 print(dict(zip(names, scores)))   
+
+test = 'abc'
+firts = test[0:1]
+
+new = test.strip(firts)
+print(new)
+print(test)

@@ -50,5 +50,8 @@
 # result = sorted(people, key=lambda p: (p["city"], -p["age"]))
 # print([p["name"] for p in result])              # ['Meera', 'Ravi', 'Asha']
 
-max = 10
-print(max([1, 2, 3]))   # TypeError: 'int' object is not callable
+def add(a: int, b: int) -> int:     # -> int is the return type
+    return a + b
+
+print(add(2, 3))         # 5
+print(add("a", "b"))     # ab  (runs anyway, but a checker reports an error)
