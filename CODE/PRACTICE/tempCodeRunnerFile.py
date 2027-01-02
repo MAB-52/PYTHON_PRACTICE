@@ -1,5 +1,4 @@
-def say_hi():
-#     print("Hiii")
-
-# x = say_hi()
-# print(x) #print -> None
+for i in range(6):
+    print(i)
+else:
+    print("Else printed")
